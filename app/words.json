@@ -162,9 +162,9 @@
     "en": {
      "level": "frequent",
      "level_updated": 0,
-     "clue": null,
+     "clue": "New word, or at least a new variation on a word",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795857224422
     }
    }
   },
@@ -472,8 +472,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795857043988,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -592,8 +592,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "learned",
+     "level_updated": 1796665856635,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -640,8 +640,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795799792415,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -976,8 +976,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "learned",
+     "level_updated": 1795800097283,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -1192,8 +1192,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795856867495,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -1288,8 +1288,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1796665668705,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -1360,8 +1360,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795800300208,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -1458,9 +1458,9 @@
     "en": {
      "level": "frequent",
      "level_updated": 0,
-     "clue": null,
+     "clue": "Pretty literal",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795856371800
     }
    }
   },
@@ -1528,8 +1528,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "learned",
+     "level_updated": 1796665737519,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -1552,8 +1552,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "infrequent",
-     "level_updated": 1792481605159,
+     "level": "learned",
+     "level_updated": 1796666116112,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -1648,8 +1648,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795856023624,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -2080,8 +2080,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1796028013623,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -2200,8 +2200,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795856939443,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -2272,8 +2272,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "learned",
+     "level_updated": 1795856442598,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -2656,8 +2656,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795800070817,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -2826,9 +2826,9 @@
     "en": {
      "level": "frequent",
      "level_updated": 0,
-     "clue": null,
+     "clue": "No new words",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795857092639
     }
    }
   },
@@ -2872,8 +2872,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "learned",
+     "level_updated": 1796666053363,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -3136,11 +3136,11 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
-     "clue": null,
+     "level": "infrequent",
+     "level_updated": 1796665682513,
+     "clue": "They thought that...",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795856143661
     }
    }
   },
@@ -3664,8 +3664,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1796665809654,
      "clue": "To Separate",
      "clue_src": null,
      "clue_updated": 1792773132162
@@ -4120,8 +4120,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795799802269,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -4504,8 +4504,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795857037185,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -4888,8 +4888,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795857106277,
      "clue": "Or a defender",
      "clue_src": null,
      "clue_updated": 1794424660443
@@ -5105,7 +5105,7 @@
     },
     "en": {
      "level": "frequent",
-     "level_updated": 0,
+     "level_updated": 1795856037114,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -5224,8 +5224,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795855959507,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -5682,9 +5682,9 @@
     "en": {
      "level": "frequent",
      "level_updated": 0,
-     "clue": null,
+     "clue": "As in, we used to",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795800269668
     }
    }
   },
@@ -7242,9 +7242,9 @@
     "en": {
      "level": "frequent",
      "level_updated": 0,
-     "clue": null,
+     "clue": "Simple",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795856219473
     }
    }
   },
@@ -7648,8 +7648,8 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
+     "level": "infrequent",
+     "level_updated": 1795857272078,
      "clue": null,
      "clue_src": null,
      "clue_updated": 0
@@ -8584,11 +8584,11 @@
      "clue_updated": 0
     },
     "en": {
-     "level": "frequent",
-     "level_updated": 0,
-     "clue": null,
+     "level": "infrequent",
+     "level_updated": 1795855918999,
+     "clue": "No tricks here",
      "clue_src": null,
-     "clue_updated": 0
+     "clue_updated": 1795855916003
     }
    }
   },

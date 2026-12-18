@@ -1,11 +1,76 @@
+Tengo calor
+El policía 
+El autobús está allí 
+Tienen un hijo y una hija. Esta es médica y aquel es profesor 
+No son estos libros; son esos
+El hombre cuya hija es actriz
+No ha llegado todavía, lo cual me sorprende 
+La pluma con la que escribo 
+El pueblo en el que vivimos 
+¿De quién son estas cartas?
+Los parientes 
+Nuestro jardín y el suyo
+soy yo que me alejo
 
+Travesura 
 
+Novedades 
+
+Atraso 
+
+Nevar 
+
+Pagos 
+
+Supiera
+
+Apagar 
+
+Estresante 
+
+Fechas límite 
+
+Voltearía 
+
+Escondería 
+
+Cara
+
+Ha incrementado
+
+Está creciendo 
+
+Privilegio 
+
+Interacciones 
+
+No les importa tanto 
+
+No tiene pelos en la lengua 
+
+Había construcciones en el camino 
+
+Ventaja 
+
+En el último momento 
+
+Deshacerse = get rid off 
+
+Significativo 
+
+En las últimas 
+
+desgastado 
+
+Sentir la tela 
+
+Maíz pira
+
+palomitas
 
 Suceder = to happen 
 
-
 gratuitas 
-
 
 Independencia 
 

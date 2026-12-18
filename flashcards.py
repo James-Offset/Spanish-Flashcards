@@ -25,6 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_SOURCE = HERE / "word_source_file.md"
 DEFAULT_DECK = HERE / "app" / "words.json"
+DEFAULT_DISCUSSION = HERE / "for_discussion.md"
 DOWNLOADS = Path.home() / "Downloads"
 
 LEVELS = ("frequent", "infrequent", "learned")
@@ -327,14 +328,19 @@ def import_progress(progress_path, deck_path, log=print):
     changes = read_progress(progress_path)["changes"]
     deck = load_deck(deck_path)
     counts = {m: {"levels": 0, "clues": 0} for m in MODES}
+    discuss = 0
     skipped = 0
     for cid, ch in changes.items():
         card = deck.get(cid)
         if card is None:
             skipped += 1
             continue
-        if not any(m in ch for m in MODES):
+        if not any(k in ch for k in (*MODES, "card")):
             ch = {"es": ch}  # exported by the app before it had two modes
+        mark = ch.get("card") or {}
+        if "discuss" in mark and mark.get("discuss_changed_at", 0) > card.get("discuss_updated", 0):
+            card["discuss"], card["discuss_updated"] = bool(mark["discuss"]), mark["discuss_changed_at"]
+            discuss += 1
         for m in MODES:
             change, mode = ch.get(m) or {}, card["modes"][m]
             if change.get("level") in LEVELS and change.get("level_changed_at", 0) > mode["level_updated"]:
@@ -346,10 +352,21 @@ def import_progress(progress_path, deck_path, log=print):
                 counts[m]["clues"] += 1
     save_deck(deck_path, deck)
     summary = "; ".join(f"{MODE_NAMES[m]}: {c['levels']} levels, {c['clues']} clues" for m, c in counts.items())
-    log(f"Imported {progress_path.name}  ({summary})")
+    log(f"Imported {progress_path.name}  ({summary}; {discuss} discussion marks)")
     if skipped:
         log(f"  ({skipped} changes were for cards no longer in the word list and were skipped.)")
     return counts
+
+
+def write_discussion_list(deck_path, out_path):
+    """Write the cards marked for discussion in the app to a Markdown file. Returns how many."""
+    cards = sorted((c for c in load_deck(deck_path).values() if c["active"] and c.get("discuss")),
+                   key=lambda c: c["es"].lower())
+    lines = ["# Cards for discussion", "",
+             "Marked with 💬 in the app. This file is rewritten by Update flashcards.bat, so don't edit it.", ""]
+    lines += [f"- **{c['es']}** = {c['en'] or '?'}" for c in cards] or ["(none)"]
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(cards)
 
 
 def find_progress_files(folders):
@@ -426,6 +443,7 @@ def main(argv=None):
     )
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help=argparse.SUPPRESS)
     parser.add_argument("--deck", type=Path, default=DEFAULT_DECK, help=argparse.SUPPRESS)
+    parser.add_argument("--discussion", type=Path, default=DEFAULT_DISCUSSION, help=argparse.SUPPRESS)
     parser.add_argument("--no-translate", action="store_true", help="skip auto-translation")
     sub = parser.add_subparsers(dest="command", metavar="command")
     sub.add_parser("build", help="only update app/words.json from word_source_file.md")
@@ -451,6 +469,10 @@ def main(argv=None):
                 raise SystemExit(str(exc))
             print()
         build(args.source, args.deck, translate)
+
+    n = write_discussion_list(args.deck, args.discussion)
+    if n:
+        print(f"\n{n} card{'s are' if n > 1 else ' is'} marked for discussion - see {args.discussion.name}")
 
     if args.deck.read_text(encoding="utf-8") != before:
         print("\n" + PUBLISH_STEPS)

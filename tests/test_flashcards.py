@@ -160,6 +160,27 @@ def test_import_newer_wins_per_mode(tmp_path):
     assert modes["en"]["level"] == "learned" and modes["en"]["clue"] is None
 
 
+def test_discussion_marks_import_and_list(tmp_path):
+    run(tmp_path, "Techo\nPantalla\n")
+    deck, out = tmp_path / "words.json", tmp_path / "for_discussion.md"
+    techo, pantalla = fc.card_id("Techo"), fc.card_id("Pantalla")
+    p = write_progress(tmp_path / "p.json", {
+        techo: {"card": {"discuss": True, "discuss_changed_at": 100}},
+        pantalla: {"card": {"discuss": True, "discuss_changed_at": 100}}})
+    fc.import_progress(p, deck, log=QUIET)
+    cards = fc.load_deck(deck)
+    assert cards[techo]["discuss"] and cards[techo]["modes"]["es"]["level"] == "frequent"
+    assert fc.write_discussion_list(deck, out) == 2
+    assert "**Techo** = roof" in out.read_text(encoding="utf-8")
+
+    p = write_progress(tmp_path / "p.json", {techo: {"card": {"discuss": False, "discuss_changed_at": 50}}})
+    fc.import_progress(p, deck, log=QUIET)  # older: ignored
+    p = write_progress(tmp_path / "p.json", {pantalla: {"card": {"discuss": False, "discuss_changed_at": 200}}})
+    fc.import_progress(p, deck, log=QUIET)
+    assert fc.write_discussion_list(deck, out) == 1
+    assert "Pantalla" not in out.read_text(encoding="utf-8")
+
+
 def test_old_format_progress_imports_into_spanish_mode(tmp_path):
     run(tmp_path, "Techo\n")
     cid, deck = fc.card_id("Techo"), tmp_path / "words.json"

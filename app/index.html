@@ -12,13 +12,13 @@
   :root {
     --bg: #f6f4ef; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6a66;
     --accent: #1f6f5c; --accent-text: #ffffff; --border: #dedad2;
-    --frequent: #c2410c; --infrequent: #b48a00; --learned: #1f7a3a;
+    --frequent: #c2410c; --infrequent: #b48a00; --learned: #1f7a3a; --discuss: #6d4bc4;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #161716; --surface: #222423; --text: #f1efe9; --muted: #a3a19b;
       --accent: #3fae8e; --accent-text: #0d1512; --border: #3a3c3a;
-      --frequent: #f08a5d; --infrequent: #e6c14f; --learned: #5cc77e;
+      --frequent: #f08a5d; --infrequent: #e6c14f; --learned: #5cc77e; --discuss: #b39af0;
     }
   }
   * { box-sizing: border-box; }
@@ -47,10 +47,13 @@
     border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column;
     justify-content: center; align-items: center; text-align: center; gap: 14px; user-select: none;
   }
-  #levelTag { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  #tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  #discussTag { color: var(--discuss); }
+  #levelTag, #discussTag { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
   #front { font-size: clamp(24px, 7vw, 34px); font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
   #hint { color: var(--muted); font-size: 15px; }
   #answer { display: none; border-top: 1px solid var(--border); padding-top: 14px; width: 100%; }
+  #nextHint { margin-top: 14px; color: var(--muted); font-size: 14px; }
   #back { font-size: 22px; overflow-wrap: anywhere; }
   #back.missing { color: var(--muted); font-style: italic; font-size: 17px; }
   .clue { margin-top: 10px; color: var(--muted); font-size: 16px; }
@@ -67,7 +70,7 @@
   .level.on[data-level=learned] { border-color: var(--learned); color: var(--learned); font-weight: 700; }
   #afterReveal { display: none; flex-direction: column; gap: 10px; }
   .revealed-ui #afterReveal { display: flex; }
-  .primary { background: var(--accent); color: var(--accent-text); border: none; border-radius: 14px; padding: 16px; font-size: 19px; font-weight: 650; width: 100%; }
+  #discussBtn.on { border-color: var(--discuss); color: var(--discuss); font-weight: 700; }
   .label { font-size: 13px; color: var(--muted); text-align: center; }
 
   dialog { border: none; border-radius: 18px; padding: 20px; width: min(92vw, 520px); background: var(--surface); color: var(--text); }
@@ -83,6 +86,11 @@
   .counts { display: flex; gap: 8px; margin: 8px 0 4px; }
   .counts div { flex: 1; text-align: center; background: var(--bg); border-radius: 10px; padding: 8px 4px; font-size: 13px; }
   .counts b { display: block; font-size: 20px; }
+  #discussList { list-style: none; padding: 0; margin: 10px 0; max-height: 55vh; overflow-y: auto; }
+  #discussList li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); margin: 0; }
+  #discussList li div { flex: 1; overflow-wrap: anywhere; }
+  #discussList li span { display: block; color: var(--muted); font-size: 15px; }
+  #discussList li button { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 13px; }
 
   #toast {
     position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -108,13 +116,14 @@
 <div id="error"></div>
 
 <main id="main">
-  <div id="card" role="button" tabindex="0" aria-label="Tap to reveal the answer">
-    <div id="levelTag"></div>
+  <div id="card" role="button" tabindex="0" aria-label="Tap to reveal the answer, then tap again for the next card">
+    <div id="tags"><span id="levelTag"></span><span id="discussTag" hidden>💬 For discussion</span></div>
     <div id="front"></div>
     <div id="hint"></div>
     <div id="answer">
       <div id="back"></div>
       <div id="clueAfter" class="clue" hidden></div>
+      <div id="nextHint">Tap the card for the next one</div>
     </div>
   </div>
 
@@ -130,10 +139,11 @@
       <button class="level" data-level="infrequent">Infrequent</button>
       <button class="level" data-level="learned">Learned</button>
     </div>
-    <button class="small" id="editClueBtn">✎ Add clue</button>
+    <div class="row">
+      <button class="small" id="editClueBtn">✎ Add clue</button>
+      <button class="small" id="discussBtn">💬 Mark for discussion</button>
+    </div>
   </div>
-
-  <button class="primary" id="nextBtn">Next card →</button>
 </main>
 
 <div id="toast" role="status"></div>
@@ -143,6 +153,7 @@
   <div class="label" id="countsLabel" style="text-align:left"></div>
   <div class="counts" id="counts"></div>
   <div class="stack">
+    <button id="discussListBtn">💬 Cards for discussion</button>
     <button id="exportBtn">⬆ Send progress to my PC…</button>
     <button id="newRoundBtn">↻ Start a new shuffled round</button>
     <button id="helpBtn">? How to use</button>
@@ -171,10 +182,12 @@
       A level change applies from the next round.
     </li>
     <li><b>✎ Add clue</b> lets you write your own hint for this card in this mode.</li>
-    <li>Tap <b>Next card</b> to move on. Your place is saved, so you can close the app any time and carry on later.</li>
+    <li><b>💬 Mark for discussion</b> flags the card (in both modes) so you can talk it through with someone later.
+      See them all in <b>Menu → Cards for discussion</b>.</li>
+    <li><b>Tap the card again</b> to move on. Your place is saved, so you can close the app any time and carry on later.</li>
   </ol>
   <h3>Keeping your PC up to date</h3>
-  <p>Levels and clues you set here are saved on this phone. Now and then, use
+  <p>Levels, clues and discussion marks you set here are saved on this phone. Now and then, use
     <b>Menu → Send progress to my PC</b> to copy them into your word list.
     The top bar shows how many changes haven't been sent yet.</p>
   <div class="stack"><button id="closeHelp">Got it</button></div>
@@ -194,6 +207,16 @@
     <button id="downloadBtn">⬇ Download file instead</button>
     <button id="copyBtn">⧉ Copy as text instead</button>
     <button id="closeExport">Close</button>
+  </div>
+</dialog>
+
+<dialog id="discussDlg">
+  <h2>For discussion</h2>
+  <p class="label" id="discussEmpty" style="text-align:left">No cards are marked for discussion. Reveal a card and tap <b>💬 Mark for discussion</b> to add it here.</p>
+  <ul id="discussList"></ul>
+  <div class="stack">
+    <button id="copyDiscussBtn">⧉ Copy list as text</button>
+    <button id="closeDiscuss">Close</button>
   </div>
 </dialog>
 
@@ -257,6 +280,12 @@ function levelOf(c, m = mode()) {
   const l = localOf(c.id, m), r = c.modes[m];
   return l.level && l.level_changed_at > r.level_updated ? l.level : r.level;
 }
+// Discussion marks belong to the card, not a mode: stored under state.local[id].card
+function cardLocal(id) { return (state.local[id] || {}).card || {}; }
+function discussOf(c) {
+  const l = cardLocal(c.id);
+  return "discuss" in l && l.discuss_changed_at > (c.discuss_updated || 0) ? l.discuss : !!c.discuss;
+}
 function clueOf(c, m = mode()) {
   const l = localOf(c.id, m), r = c.modes[m];
   return "clue" in l && l.clue_changed_at > r.clue_updated ? l.clue : r.clue;
@@ -274,13 +303,15 @@ function pruneLocal() {
         if ("clue" in l && l.clue_changed_at <= c.modes[m].clue_updated) { delete l.clue; delete l.clue_changed_at; }
         if (!Object.keys(l).length) delete byMode[m];
       }
+      const k = byMode.card;
+      if (k && k.discuss_changed_at <= (c.discuss_updated || 0)) delete byMode.card;
     }
     if (!Object.keys(byMode).length) delete state.local[id];
   }
 }
 function unsyncedCount() {
   return Object.values(state.local).filter(byMode => Object.values(byMode).some(l =>
-    Math.max(l.level_changed_at || 0, l.clue_changed_at || 0) > state.lastExport)).length;
+    Math.max(l.level_changed_at || 0, l.clue_changed_at || 0, l.discuss_changed_at || 0) > state.lastExport)).length;
 }
 
 // ---------- rounds ----------
@@ -336,6 +367,10 @@ function render() {
   $("unsynced").textContent = n ? `${n} unsent change${n > 1 ? "s" : ""}` : "";
   $("levelTag").textContent = LEVEL_NAMES[lvl];
   $("levelTag").style.color = `var(--${lvl})`;
+  const discuss = discussOf(c);
+  $("discussTag").hidden = !discuss;
+  $("discussBtn").classList.toggle("on", discuss);
+  $("discussBtn").textContent = discuss ? "💬 Marked for discussion" : "💬 Mark for discussion";
   $("front").textContent = m === "es" ? c.es : c.en;
   $("hint").textContent = `Tap the card to see the ${LANG[other(m)]}`;
   $("back").textContent = back || "(no translation yet)";
@@ -351,7 +386,13 @@ function render() {
   document.querySelectorAll(".level").forEach(b => b.classList.toggle("on", b.dataset.level === lvl));
 }
 
-function reveal() { if (!revealed) { revealed = true; render(); } }
+// One tap reveals, the next tap moves on. A tap right after a reveal is ignored,
+// so an accidental double tap doesn't skip the answer.
+let revealedAt = 0;
+function tapCard() {
+  if (!revealed) { revealed = true; revealedAt = Date.now(); render(); }
+  else if (Date.now() - revealedAt > 400) next();
+}
 function next() {
   const r = round();
   r.lastCard = r.queue[r.pos];
@@ -410,9 +451,8 @@ async function copy() {
 
 // ---------- events ----------
 document.querySelectorAll("#modeSwitch button").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-$("card").addEventListener("click", reveal);
-$("card").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); } });
-$("nextBtn").addEventListener("click", next);
+$("card").addEventListener("click", tapCard);
+$("card").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapCard(); } });
 $("showClueBtn").addEventListener("click", () => { $("clueBefore").hidden = false; $("showClueBtn").hidden = true; });
 document.querySelectorAll(".level").forEach(b => b.addEventListener("click", () => {
   const r = round();
@@ -432,10 +472,45 @@ $("saveClue").addEventListener("click", () => {
 });
 $("cancelClue").addEventListener("click", () => $("clueDlg").close());
 
+function setDiscuss(id, on) {
+  const byMode = state.local[id] = state.local[id] || {};
+  byMode.card = { discuss: on, discuss_changed_at: Date.now() };
+  save(); render();
+}
+$("discussBtn").addEventListener("click", () => {
+  const r = round(), id = r.queue[r.pos], on = !discussOf(cards[id]);
+  setDiscuss(id, on);
+  toast(on ? "Marked for discussion" : "No longer marked for discussion");
+});
+const discussCards = () => Object.values(cards).filter(discussOf).sort((a, b) => a.es.localeCompare(b.es, "es"));
+function renderDiscussList() {
+  const list = discussCards();
+  $("discussEmpty").hidden = list.length > 0;
+  $("copyDiscussBtn").hidden = !list.length;
+  $("discussList").innerHTML = "";
+  for (const c of list) {
+    const li = document.createElement("li"), text = document.createElement("div"), en = document.createElement("span");
+    text.textContent = c.es; en.textContent = c.en || "(no translation yet)"; text.append(en);
+    const btn = document.createElement("button");
+    btn.textContent = "✓ Done";
+    btn.addEventListener("click", () => { setDiscuss(c.id, false); renderDiscussList(); });
+    li.append(text, btn);
+    $("discussList").append(li);
+  }
+}
+$("discussListBtn").addEventListener("click", () => { renderDiscussList(); $("menu").close(); $("discussDlg").showModal(); });
+$("closeDiscuss").addEventListener("click", () => $("discussDlg").close());
+$("copyDiscussBtn").addEventListener("click", async () => {
+  const text = discussCards().map(c => `${c.es} = ${c.en || "?"}`).join("\n");
+  try { await navigator.clipboard.writeText(text); toast("List copied"); }
+  catch (e) { toast("Couldn't copy the list"); }
+});
+
 $("menuBtn").addEventListener("click", () => {
   const m = mode(), tally = { frequent: 0, infrequent: 0, learned: 0 };
   for (const c of Object.values(cards)) if (inMode(c, m)) tally[levelOf(c, m)]++;
   $("countsLabel").textContent = `Cards in ${MODE_NAMES[m]}:`;
+  $("discussListBtn").textContent = `💬 Cards for discussion (${discussCards().length})`;
   $("counts").innerHTML = "";
   for (const l of LEVELS) {
     const d = document.createElement("div");
@@ -457,7 +532,7 @@ $("exportBtn").addEventListener("click", () => {
   const total = Object.keys(state.local).length, n = unsyncedCount();
   $("exportCount").textContent = total
     ? `${total} card${total > 1 ? "s" : ""} with changes to send` + (n < total ? ` (${n} new since your last export).` : ".")
-    : "You haven't changed any levels or clues yet, so there's nothing to send.";
+    : "You haven't changed any levels, clues or discussion marks yet, so there's nothing to send.";
   $("menu").close(); $("exportDlg").showModal();
 });
 $("shareBtn").addEventListener("click", share);

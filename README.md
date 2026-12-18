@@ -7,6 +7,7 @@ The app is at **https://james-offset.github.io/Spanish-Flashcards/app/**
 - **`word_source_file.md`**: your word list. Edit it whenever you like.
 - **`Update flashcards.bat`**: double-click it to bring in progress from your phone and update the deck.
 - **`app/`**: the phone app. `words.json` is the generated deck. Don't edit it by hand.
+- **`for_discussion.md`**: the cards you've marked 💬 for discussion, rewritten each time you run the update.
 
 You only need Python and GitHub Desktop. There's nothing else to install.
 
@@ -19,6 +20,14 @@ At the top of the app, choose:
 - **English → Spanish**: see the English, produce the Spanish.
 
 Each mode has its **own levels, clues and place in the deck**. A word can be *Learned* one way and still *Frequent* the other way.
+
+## Using a card
+
+Tap the card to see the answer, then tap it again to go to the next card.
+
+After revealing a card you can also change its level, add a clue, or tap **💬 Mark for discussion** to flag it for later (for example, to go over with a teacher). The discussion mark covers both modes. To see the flagged cards:
+- **On your phone:** **☰ Menu → Cards for discussion**. Tap **✓ Done** to unmark a card, or **Copy list as text** to paste the list somewhere.
+- **On your PC:** send your progress and run the update as usual. Then open **`for_discussion.md`**.
 
 ---
 
@@ -69,7 +78,7 @@ Each **round** is a shuffle of all your cards for the current mode:
 Repeats of the same card are kept apart. Your position is saved after every card, separately for each mode.
 
 ## Your data
-- **On your PC:** `app/words.json` stores the levels and clues you've imported.
+- **On your PC:** `app/words.json` stores the levels, clues and discussion marks you've imported.
 - **On your phone:** Chrome stores your place in the deck, plus any changes you haven't sent yet. Clearing Chrome's site data for the app erases these, so send your progress now and then. The top bar shows how many changes haven't been sent.
 
 ## For tinkering
